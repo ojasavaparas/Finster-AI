@@ -1,0 +1,35 @@
+{
+    "name": "RAG Tool Server - Interview",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {}
+    },
+    
+    "postCreateCommand": "pip install -r requirements.txt && echo '✅ Environment ready! Run: pytest -v' ",
+    
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "python.testing.pytestEnabled": true,
+                "python.testing.pytestArgs": ["."],
+                "editor.formatOnSave": true
+            }
+        }
+    },
+    
+    "forwardPorts": [8000],
+    
+    "portsAttributes": {
+        "8000": {
+            "label": "HTTP Server",
+            "onAutoForward": "notify"
+        }
+    }
+}
+

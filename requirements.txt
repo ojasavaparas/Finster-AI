@@ -1,0 +1,18 @@
+# Core dependencies (required for tests)
+fastapi==0.115.6
+uvicorn==0.32.1
+pydantic==2.10.3
+httpx==0.28.1
+pytest==8.3.4
+pytest-asyncio==0.24.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Optional: Real embeddings
+# Uses HuggingFace sentence-transformers for semantic similarity
+sentence-transformers>=2.2.0
+
+# Optional: Real LLM generation
+# Requires OPENAI_API_KEY in .env file
+openai>=1.0.0
